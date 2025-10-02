@@ -1,0 +1,30 @@
+// 7 file - TableCounter.h
+
+#pragma once
+#include "Counter.h"
+#include <vector>
+
+#include <libpq-fe.h>
+#include "Employee.h"
+
+using namespace std;
+
+
+class TableCounter : public Counter {
+private:
+	PGconn* conn;
+
+public:
+	TableCounter(const string& name, int id, const char* conninfo);
+
+	int numberCount() const override;
+    void info() const override;
+
+
+	bool addEmployee(const Employee& emp);
+	bool updateEmployee(const Employee& emp);
+	bool deleteEmployee(int emp_id);
+
+	vector<Employee> getAllEmployers();
+
+};

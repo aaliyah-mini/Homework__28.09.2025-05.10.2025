@@ -1,0 +1,125 @@
+//Задание на Виртуальные функции и полиморфизм:
+//
+//4) Попробуйте реализовать счетчик записей.
+//Вариант 1) Счетчик записей в Списке
+//Вариант 2) Счетчик записей в Таблице
+
+
+#include <iostream>
+#include <vector>
+
+#include "Counter.h"
+#include "ListCounter.h"
+
+#include "Employee.h"
+#include "TableCounter.h"
+#include <libpq-fe.h>
+
+
+using namespace std;
+
+
+
+int main() {
+
+    setlocale(0, "");
+    system("chcp 1251");
+
+    const char* conninfo = "host=46.191.173.8 port=5432 dbname=studentdb3 user=postgres password=asdf=1234asdf=1234";
+
+    
+    double totalCount = 0;
+
+    
+    list<int> NEW {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+    ListCounter list_count_1("Счетчик списка", 1, NEW);
+
+    TableCounter tabl_count_2("Счетчик таблицы", 2, conninfo);
+
+
+    std::cout << "\n----- Демонстрация полиморфизма -----" << endl;
+    list_count_1.info();
+
+    int number1 = list_count_1.numberCount();
+    std::cout << "\nКоличество записей в Списке = " << number1;
+    std::cout  << endl;
+
+
+    tabl_count_2.info();
+    auto workers = tabl_count_2.getAllEmployers();
+    if (workers.empty()) {
+        std::cout << "Работники не найдены или произошла ошибка\n";
+    }
+    else {
+        std::cout << "\n--- Список работников ---\n";
+        for (auto& work : workers) {
+            std::cout << work.getID() << " | "
+                << work.getFirstName() << " "
+                << work.getLastName() << " "
+                << work.getPatronymic() << " | "
+                << work.getDateOfBirth() << endl;
+        }
+    }
+
+    int number2 = tabl_count_2.numberCount();
+    std::cout << "\nКоличество записей в Списке = " << number2;
+    
+    std::cout << endl << endl << endl << endl;
+
+    std::cout << "====================================================";
+
+    std::cout << "\n----- Изменение данных в списке -----" << endl;
+    list_count_1.addValue(11);
+    list_count_1.addValue(12);
+    list_count_1.addValue(13);
+
+    list_count_1.updateValue(79,3);
+
+    list_count_1.deleteValue(5);
+
+
+
+    std::cout << "\n----- Изменение данных в таблице -----" << endl;
+
+    Employee emp11(1, "Inna", "Vasileva", "Olegovana", "1994-06-07");
+    Employee emp12(2, "Bladimir", "Suvorov", "Ivanovich", "1990-09-12");
+    tabl_count_2.addEmployee(emp11);
+    tabl_count_2.addEmployee(emp12);
+    // также можно обновить данные работника или удалить работника
+
+
+    std::cout << "\n------------------------------------------------------------" << endl;
+    std::cout << "\n----- Демонстрация полиморфизма ПОСЛЕ ИЗМЕНЕНИЯ ДАННЫХ -----" << endl;
+
+    list_count_1.info();
+
+    int number3 = list_count_1.numberCount();
+    std::cout << "\nКоличество записей в Списке = " << number3;
+    std::cout << endl;
+
+
+    tabl_count_2.info();
+    auto workers111 = tabl_count_2.getAllEmployers();
+    if (workers111.empty()) {
+        std::cout << "Работники не найдены или произошла ошибка\n";
+    }
+    else {
+        std::cout << "\n--- Список работников ---\n";
+        for (auto& work : workers111) {
+            std::cout << work.getID() << " | "
+                << work.getFirstName() << " "
+                << work.getLastName() << " "
+                << work.getPatronymic() << " | "
+                << work.getDateOfBirth() << endl;
+        }
+    }
+
+    int number4 = tabl_count_2.numberCount();
+    std::cout << "\nКоличество записей в Списке = " << number4;
+
+    std::cout << endl << endl << endl << endl;
+
+
+    return 0;
+}

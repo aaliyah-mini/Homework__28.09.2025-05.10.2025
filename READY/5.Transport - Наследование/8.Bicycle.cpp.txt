@@ -1,0 +1,27 @@
+// 8 file Bicycle.cpp
+
+#include "Bicycle.h"
+#include <iostream>
+
+Bicycle::Bicycle(const string& bicycleColor, double bicycleSpeed, bool basket) : Transport(bicycleColor, bicycleSpeed), hasBasket(basket) {}
+
+void Bicycle::drive() {
+    std::cout << "\nВелосипед, у которого цвет " << color << ", едет со скоростью " << speed << " км. в ч.";
+}
+
+void Bicycle::pedal() {
+    std::cout << "\nНа велосипеде нужно крутить педали!";
+}
+
+void Bicycle::info() const {
+    std::cout << "\nУ велосипеда цвет " << color << ", скорость " << speed << " км. в ч. "
+        << "У велосипеда в наличии корзина : " << (hasBasket ? "есть корзина" : "нет корзины");
+}
+
+void Bicycle::setHasBasket(bool basket) {
+    hasBasket = basket;
+}
+
+bool Bicycle::getHasBasket() const {
+    return hasBasket;
+}

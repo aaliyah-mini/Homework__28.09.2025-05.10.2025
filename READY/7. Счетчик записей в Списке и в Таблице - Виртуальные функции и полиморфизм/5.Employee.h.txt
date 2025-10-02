@@ -1,0 +1,43 @@
+// 5 file - Employee.h
+
+#pragma once
+#include <string>
+#include <iostream>
+
+#include <libpq-fe.h>
+
+using namespace std;
+
+
+class Employee {
+private:
+	int emp_id;
+	string first_name;
+	string last_name;
+	string patronymic;
+	string date_of_birth;
+
+public:
+
+	Employee() : emp_id(0) {};
+
+	Employee(int id, const string& fn, const string& ln, const string& pt, const string& dob);
+
+
+	int getID() const;
+	string getFirstName() const;
+	string getLastName() const;
+	string getPatronymic() const;
+	string getDateOfBirth() const;
+
+
+	void setID(int id);
+	void setFirstName(const string& fn);
+	void setLastName(const string& ln);
+	void setPatronymic(const string& pt);
+	void setDateOfBirth(const string& dob);
+
+
+
+	bool isValid() const;
+};

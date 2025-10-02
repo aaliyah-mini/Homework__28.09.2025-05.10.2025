@@ -1,0 +1,23 @@
+// 3 file - Developer.h
+
+#pragma once
+#include "Worker.h"
+
+using namespace std;
+
+class Developer : public Worker {
+private:
+    double baseSalary;
+    double bonus;
+    double percent;
+
+public:
+    Developer(const string& name, int id, double base, double bonus, double percent);
+
+    double salary() const override;
+    void info() const override;
+
+    void setBaseSalary(double salary); // оклад
+    void setBonus(double newBonus); // премиальная часть
+    void setPercent(double newPercent); // процент
+};

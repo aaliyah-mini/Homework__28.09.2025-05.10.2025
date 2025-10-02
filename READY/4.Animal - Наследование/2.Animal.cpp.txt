@@ -1,0 +1,23 @@
+// 2 file - Animal.cpp
+
+
+#include "Animal.h"
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+
+Animal::Animal(const string& animalName) : name(animalName) {}
+
+void Animal::eat() {
+    std::cout << "\nЖивотное " << name << " ест.";
+}
+
+void Animal::sleep() {
+    std::cout << "\nЖивотное " << name << " спит.";
+}
+
+void Animal::walk() {
+    std::cout << "\nЖивотное " << name << " гуляет.";
+}

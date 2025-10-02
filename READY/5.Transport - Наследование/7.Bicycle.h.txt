@@ -1,0 +1,23 @@
+// 7 file Bicycle.h
+
+#pragma once
+#include "Transport.h"
+
+using namespace std;
+
+class Bicycle : public Transport {
+private:
+    bool hasBasket;
+
+public:
+    Bicycle(const string& bicycleColor = "Красный", double bicycleSpeed = 0, bool basket = false);
+
+    void drive() override;
+    void pedal();
+
+    void info() const override;
+
+    void setHasBasket(bool basket);
+    bool getHasBasket() const;
+};
+

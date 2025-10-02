@@ -1,0 +1,23 @@
+// 2 file Transport.cpp
+
+#include "Transport.h"
+#include <iostream>
+
+
+Transport::Transport(const string& transportColor, double transportSpeed) : color(transportColor), speed(transportSpeed) {}
+
+void Transport::drive() {
+    std::cout << "\nТранспорт едет со скорость " << speed << " км. в ч.";
+}
+
+void Transport::setColor(const string& newColor) { color = newColor; }
+
+void Transport::setSpeed(double newSpeed) { speed = newSpeed; }
+
+string Transport::getColor() const { return color; }
+
+double Transport::getSpeed() const { return speed; }
+
+void Transport::info() const {
+    std::cout << "\nЦвет транспорта " << color << ", его скорость " << speed << " км. в ч.";
+}

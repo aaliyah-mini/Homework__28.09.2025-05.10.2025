@@ -1,0 +1,27 @@
+// 4 file - Developer.cpp
+
+#include "Developer.h"
+#include <iostream>
+
+using namespace std;
+
+Developer::Developer(const string& name, int id, double base, double bonus, double percent)
+    : Worker(name, id), baseSalary(base), bonus(bonus), percent(percent) {}
+
+double Developer::salary() const { return baseSalary + bonus + (baseSalary * percent / 100.0); }
+
+void Developer::info() const {
+    std::cout << "\nРазработчик:";
+    Worker::info();
+    std::cout << "\nОклад разработчика: " << baseSalary << " руб.; Премиальная часть: " << bonus << " руб.; Процент: " << percent << "%.";
+    std::cout << "\nИтого ЗП разработчика = " << salary() << " руб." << endl;
+}
+
+// оклад
+void Developer::setBaseSalary(double salary) { baseSalary = salary; }
+
+// премиальная часть
+void Developer::setBonus(double newBonus) { bonus = newBonus; }
+
+// процент
+void Developer::setPercent(double newPercent) { percent = newPercent; }

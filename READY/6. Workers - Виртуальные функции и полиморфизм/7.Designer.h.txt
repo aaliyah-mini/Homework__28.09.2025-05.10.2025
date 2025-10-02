@@ -1,0 +1,23 @@
+// 7 file - Designer.h
+
+#pragma once
+#include "Worker.h"
+
+using namespace std;
+
+class Designer : public Worker {
+private:
+    double projectRate;
+    int completedProjects;
+    double planCompletionPercent;
+
+public:
+    Designer(const string& name, int id, double rate, int projects, double completionPercent);
+
+    double salary() const override;
+    void info() const override;
+
+    void setProjectRate(double rate); // фиксированная ставка за проект
+    void setCompletedProjects(int projects); // количество завершенных проектов
+    void setPlanCompletionPercent(double percent); // процент за выполнение плана
+};

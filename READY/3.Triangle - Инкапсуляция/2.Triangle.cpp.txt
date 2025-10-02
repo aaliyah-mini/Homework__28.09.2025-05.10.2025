@@ -1,0 +1,99 @@
+// 2 file - Triangle.cpp
+
+#include "Triangle.h"
+#include <iostream>
+
+using namespace std;
+
+Triangle::Triangle() : side1(3.0), side2(3.0), side3(3.0) {}
+Triangle::Triangle(double s1, double s2, double s3) : side1(s1), side2(s2), side3(s3) {}
+
+
+void Triangle::set1(double s1) {
+    if (s1 > 0) {
+        side1 = s1;
+    } else {
+        std::cout << "\nВы ввели отрицательное значение стороны А треугольника!";
+    }
+}
+
+void Triangle::set2(double s2) {
+    if (s2 > 0) {
+        side2 = s2;
+    }
+    else {
+        std::cout << "\nВы ввели отрицательное значение стороны В треугольника!";
+    }
+}
+
+void Triangle::set3(double s3) {
+    if (s3 > 0) {
+        side3 = s3;
+    }
+    else {
+        std::cout << "\nВы ввели отрицательное значение стороны С треугольника!";
+    }
+}
+
+void Triangle::set_3_sides(double s1, double s2, double s3) {
+    set1(s1);
+    set2(s2);
+    set3(s3);
+}
+
+
+double Triangle::get1() const { return side1; }
+double Triangle::get2() const { return side2; }
+double Triangle::get3() const { return side3; }
+
+double Triangle::perimeter() const {
+    return side1 + side2 + side3;
+}
+
+
+
+// вычисление квадратного корня - нужен для вычисления площади
+double mySqrt(double value) {
+    if (value <= 0) return 0;
+
+    double guess = value / 2.0;
+    double previous;
+
+    do {
+        previous = guess;
+        guess = (guess + value / guess) / 2.0;
+    } while (previous - guess > 0.00001 || guess - previous > 0.00001);
+
+    return guess;
+}
+
+
+double Triangle::area() const {
+    if (!isValid()) {
+        std::cout << "\nОшибка: треугольник не существует!" << endl;
+        return 0.0;
+    }
+
+    double p = perimeter() / 2.0;
+    double areaSquared = p * (p - side1) * (p - side2) * (p - side3);
+    return mySqrt(areaSquared);
+}
+
+
+bool Triangle::isValid() const {
+    return (side1 + side2 > side3) &&
+        (side1 + side3 > side2) &&
+        (side2 + side3 > side1) &&
+        (side1 > 0) && (side2 > 0) && (side3 > 0);
+}
+
+
+
+void Triangle::info() const {
+    std::cout << "\nДанная фигура " << (isValid() ? "Треугольник" : "Стороны фигуры не соответствуют параметрам треугольника!");
+
+    std::cout << "\nСтороны треугольника равны: " << side1 << ", " << side2 << ", " << side3 << " см.";
+    std::cout << "\nПериметр треугольника: " << perimeter() << " см.";
+    std::cout << "\nПлощадь треугольника: " << area() << " см2.";
+    
+}

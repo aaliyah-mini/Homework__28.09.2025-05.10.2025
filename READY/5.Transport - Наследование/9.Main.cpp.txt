@@ -1,0 +1,44 @@
+//Задание на Наследование:
+//
+//2.2) Главный класс Транспорт с наследниками
+//Car, Bike, Bicycle(велик).С методом Drive и полями Color, Speed.
+
+
+#include <iostream>
+#include "Transport.h"
+#include "Car.h"
+#include "Bike.h"
+#include "Bicycle.h"
+
+
+
+using namespace std;
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    Car car("Белый", 97, "Дизель");
+    Bike bike("Фиолетовый", 66, "Мопед");
+    Bicycle bicycle("Оранжевый", 12, true);
+
+
+    car.info();
+    car.drive();
+    car.sound();
+
+    std::cout << endl << "--------------------" << endl;
+
+    bike.info();
+    bike.drive();
+    bike.ringBell();
+
+    std::cout << endl << "--------------------" << endl;
+
+    bicycle.info();
+    bicycle.drive();
+    bicycle.pedal();
+
+    return 0;
+}

@@ -1,0 +1,78 @@
+//1) Задания на Инкапсуляцию :
+//
+//1.1) Создать класс, BankAccount, с приватными полями :
+//Номер счета, баланс.
+//Реализовать методы пополнения, снятия и просмотра.
+
+
+#include <iostream>
+#include "BankAccount.h"
+
+using namespace std;
+
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    std::cout << "\n\n----- Просмотр банковского счета -----" << std::endl << std::endl;
+
+    BankAccount account("8837007829", 32179.0);
+    std::cout << "\nИсходные данные банковского счета: ";
+    account.displayBalance();
+
+    int choice;
+
+    do {
+        std::cout << "\nВведите номер процедуры на банковском счете. (Перечень: ";
+        std::cout << "1. Просмотр баланса, ";
+        std::cout << "2. Пополнение баланса, ";
+        std::cout << "3. Снятия средств с баланса, ";
+        std::cout << "4. Установить баланс, ";
+        std::cout << "5. Выход)";
+
+        std::cout << "\nВыберите номер процедуры: ";
+
+        std::cin >> choice;
+
+        if (choice == 1) {
+            account.displayBalance();
+        }
+        else if (choice == 2) {
+            double newAmount;
+
+            std::cout << "\nВведите сумму на которую необходимо пополнить банковский счет: ";
+            std::cin >> newAmount;
+
+            account.plusBalance(newAmount);
+        }
+        else if (choice == 3) {
+            double newAmount;
+
+            std::cout << "\nВведите сумму которую необходимо снять с банковского счета: ";
+            std::cin >> newAmount;
+
+            account.minusBalance(newAmount);
+        }
+        else if (choice == 4) {
+            double amount;
+            std::cout << "\nВведите новый баланс: ";
+            std::cin >> amount;
+            account.setBalance(amount);
+        }
+        else {
+            std::cout << "\nДанная процедура не найдена!";
+            break;
+        }
+
+    } while (choice != 5 );
+
+
+    std::cout << "\nНа банковском счете осталось:" << std::endl;
+    account.displayBalance();
+    std::cout << "руб:" << std::endl;
+
+    return 0;
+
+}

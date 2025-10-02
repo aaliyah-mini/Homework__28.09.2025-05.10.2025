@@ -1,0 +1,23 @@
+// 1 file - Animal.h
+
+
+#pragma once
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Animal {
+protected:
+    string name;
+
+public:
+    Animal(const string& animalName = "Animal");
+    virtual ~Animal() = default;
+
+    void eat();
+    void sleep();
+    void walk();
+
+    virtual void speak() = 0; // Чисто виртуальная функция
+};

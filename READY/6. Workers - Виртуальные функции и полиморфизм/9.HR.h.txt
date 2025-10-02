@@ -1,0 +1,19 @@
+// 9 file - HR.h
+
+#pragma once
+#include "Worker.h"
+
+using namespace std;
+
+class HR : public Worker {
+private:
+    double fixedSalary;
+
+public:
+    HR(const string& name, int id, double salary);
+
+    double salary() const override;
+    void info() const override;
+
+    void setFixedSalary(double salary); // фиксированный оклад
+};

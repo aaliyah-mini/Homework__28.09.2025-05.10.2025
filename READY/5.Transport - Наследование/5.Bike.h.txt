@@ -1,0 +1,23 @@
+// 5 file Bike.h
+
+#pragma once
+#include "Transport.h"
+
+using namespace std;
+
+class Bike : public Transport {
+private:
+    string bikeType;
+
+public:
+    Bike(const string& bikeColor = "Синий", double bikeSpeed = 0, const string& type = "Скутер");
+
+    void drive() override;
+    void ringBell();
+
+    void info() const override;
+
+    void setBikeType(const string& newType);
+
+    string getBikeType() const;
+};

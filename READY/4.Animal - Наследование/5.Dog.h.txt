@@ -1,0 +1,14 @@
+// 5 file - Dog.h
+
+#pragma once
+
+#include "Animal.h"
+
+using namespace std;
+
+class Dog : public Animal {
+public:
+    Dog(const string& dogName = "Dog");
+    void speak() override;
+    void whoow();
+};

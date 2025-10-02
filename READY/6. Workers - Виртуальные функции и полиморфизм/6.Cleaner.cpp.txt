@@ -1,0 +1,29 @@
+// 6 file - Cleaner.cpp
+
+#include "Cleaner.h"
+#include <iostream>
+
+using namespace std;
+
+Cleaner::Cleaner(const string& name, int id, double rate, int weekdays, int weekends)
+    : Worker(name, id), hourlyRate(rate), weekdaysHours(weekdays), weekendHours(weekends) {}
+
+double Cleaner::salary() const { return (weekdaysHours * hourlyRate) + (weekendHours * hourlyRate * 2); }
+
+void Cleaner::info() const {
+    std::cout << "\nУборщик:";
+    Worker::info();
+    std::cout << "\nПочасовая ставка: " << hourlyRate << " руб./час; Количество отработанных часов (в будни/в выходные): " << weekdaysHours
+        << "/" << weekendHours << " ч.";
+    std::cout << "\nИтого ЗП уборщика = " << salary() << " руб." << endl;
+}
+
+
+// количество отработанных дней в будни и в выходные
+void Cleaner::setHours(int weekdays, int weekends) {
+    weekdaysHours = weekdays;
+    weekendHours = weekends;
+}
+
+// почасовая ставка
+void Cleaner::setHourlyRate(double rate) { hourlyRate = rate; }

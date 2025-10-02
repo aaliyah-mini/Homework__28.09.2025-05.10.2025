@@ -1,0 +1,15 @@
+// 8 file - Sheep.cpp
+
+#include "Sheep.h"
+#include <iostream>
+
+Sheep::Sheep(const string& sheepName) : Animal(sheepName) {}
+
+void Sheep::speak() {
+    std::cout << "\nЖивотное " << name << " говорит: ";
+    bebebe();
+}
+
+void Sheep::bebebe() {
+    std::cout << "Бебебе!" << std::endl;
+}

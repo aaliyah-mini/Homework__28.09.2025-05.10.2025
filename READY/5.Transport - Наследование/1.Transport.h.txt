@@ -1,0 +1,26 @@
+// 1 file Transport.h
+
+#pragma once
+#include <string>
+
+using namespace std;
+
+class Transport {
+protected:
+    string color;
+    double speed;
+
+public:
+    Transport(const string& transportColor = "неизвестно", double transportSpeed = 0);
+    virtual ~Transport() = default;
+
+    virtual void drive();
+
+    void setColor(const string& newColor);
+    void setSpeed(double newSpeed);
+
+    string getColor() const;
+    double getSpeed() const;
+
+    virtual void info() const;
+};

@@ -1,0 +1,25 @@
+// 3 file - ListCounter.h
+
+#pragma once
+#include "Counter.h"
+#include <list>
+
+using namespace std;
+
+class ListCounter : public Counter {
+private:
+    list<int> myList;
+
+public:
+    ListCounter(const string& name, int id, list<int> newlist);
+
+    int numberCount() const override;
+    void info() const override;
+
+
+     void addValue(int newValue); // вставка нового значения в конец списка
+
+     bool deleteValue(int position); // удаления значения из списка
+
+     bool updateValue(int newValue, int position); // обновления элемента из списка на новое значение
+};

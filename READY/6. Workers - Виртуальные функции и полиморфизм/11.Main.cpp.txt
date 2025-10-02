@@ -1,0 +1,87 @@
+//Задание на Виртуальные функции и полиморфизм:
+//
+//3.1) Создайте класс Сотрудники с наследниками Разработчик, Уборщик, Дизайнер, HR
+//И реализуйте им методы подсчета ЗП(по разным формулам).
+//Например, у разраба ЗП зависит от оклада + премия + процент и т.п.
+
+
+#include <iostream>
+#include <vector>
+#include "Worker.h"
+#include "Developer.h"
+#include "Cleaner.h"
+#include "Designer.h"
+#include "HR.h"
+
+using namespace std;
+
+
+void func_view_polymorphism(const vector<Worker*>& workers) {
+    std::cout << "\n----- Демонстрация полиморфизма -----" << endl;
+    double totalSalary = 0;
+
+    for (const auto& worker : workers) {
+        worker->info();
+        totalSalary += worker->salary();
+    }
+
+    std::cout << "\nОбщий фонд заработной платы сотрудников компании: " << totalSalary << std::endl;
+}
+
+int main() {
+
+    setlocale(0, "");
+    system("chcp 1251");
+
+    std::cout << "\n\n----- Система расчета заработной платы -----" << endl;
+
+    // создание сотрудников
+    Developer dev("Иван Иванов", 1, 65000, 17000, 23);
+    Cleaner cleaner("Анна Воронова", 2, 265, 146, 20);
+    Designer designer("Петр Петров", 3, 10000, 9, 115);
+    HR hr("Елена Андреева", 4, 55000);
+
+    
+    std::cout << "\n\n----- Индивидуальный расчет ЗП всех сотрудников -----" << endl;
+    dev.info();
+    cleaner.info();
+    designer.info();
+    hr.info();
+
+    // демонстрация полиморфизма через указатели
+    vector<Worker*> workers;
+    workers.push_back(&dev);
+    workers.push_back(&cleaner);
+    workers.push_back(&designer);
+    workers.push_back(&hr);
+
+    func_view_polymorphism(workers);
+
+    // изменение данных и перерасчет зп
+    std::cout << "\n\n----- Изменение данных у всех сотрудников -----" << endl << endl;
+    dev.setBonus(21000);
+    cleaner.setHours(155, 19);
+    designer.setCompletedProjects(7);
+    hr.setFixedSalary(49500);
+
+    func_view_polymorphism(workers);
+
+    // создание дополнительных сотрудников для демонстрации
+    std::cout << "\n\n----- Создание дополнительных сотрудников -----" << endl;
+    Developer dev2("Андрей Сидоров", 5, 59000, 14000, 19);
+    Cleaner cleaner2("Светлана Грачева", 6, 255, 142, 16);
+
+    dev2.info();
+    cleaner2.info();
+
+    // демонстрация работы с массивом объектов
+    std::cout << "\n\n----- Массив сотрудников -----" << endl;
+    Worker* companyWorkers[] = { &dev, &cleaner, &designer, &hr, &dev2, &cleaner2 };
+    int workersCount = 6;
+
+    for (int i = 0; i < workersCount; i++) {
+        companyWorkers[i]->info();
+    }
+
+    return 0;
+}

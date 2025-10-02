@@ -1,0 +1,40 @@
+//Задание на Наследование:
+//
+//2.1) Базовый класс Animal с методами eat, sleep, walk,
+//Потомки - Cat, Dog, Sheep с доп методами :
+//Speak, meow, whoow, bebebe(мяу, гав, бебебе)
+
+
+#include <iostream>
+#include "Animal.h"
+#include "Cat.h"
+#include "Dog.h"
+#include "Sheep.h"
+
+using namespace std;
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    Cat cat("Рыжик");
+    Dog dog("Мухтар");
+    Sheep sheep("Пушистик");
+
+
+    cat.eat();
+    dog.sleep();
+    sheep.walk();
+
+    cat.speak();
+    dog.speak();
+    sheep.speak();
+
+
+    cat.meow();
+    dog.whoow();
+    sheep.bebebe();
+
+    return 0;
+}

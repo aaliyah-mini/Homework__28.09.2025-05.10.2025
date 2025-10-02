@@ -1,0 +1,183 @@
+// 8 file - TableCounter.cpp
+
+
+#include "TableCounter.h"
+#include <iostream>
+
+using namespace std;
+
+
+TableCounter::TableCounter(const string& name, int id, const char* conninfo) : Counter(name, id), conn(nullptr) {
+	conn = PQconnectdb(conninfo);
+
+	if (PQstatus(conn) != CONNECTION_OK) {
+		std::cout << "\nОшибка подкючения к БД! " << PQerrorMessage(conn);
+		PQfinish(conn);
+		conn = nullptr;
+	}
+	else {
+		std::cout << "\nУспешное подключение к БД";
+	}
+}
+
+int TableCounter::numberCount() const {
+	vector<Employee> workers;
+
+	if (!conn) {
+		std::cout << "\nОшибка подключения к БД! " << PQerrorMessage(conn);
+		return 1;
+	}
+	PGresult* res = PQexec(conn, "SELECT * FROM get_all_workers() ORDER BY work_id;");
+
+	if (!res || PQresultStatus(res) != PGRES_TUPLES_OK) {
+		std::cout << "\nОшибка при получения списка всех работников!"/* << PQerrorMessage(conn) << "\n"*/;
+
+		if (res) PQclear(res);
+		return 1;
+	}
+
+	int rows = PQntuples(res);
+	int cols = PQnfields(res);
+
+	
+	return rows; // если хотим возвратить кол-во строк, то return rows; если кол-во столбцов - return cols; если всего записей, то - return rows * cols;
+
+      
+}
+
+
+void TableCounter::info() const {
+    std::cout << "\nТаблица СОТРУДНИКИ";
+    Counter::info();
+ 
+}
+
+
+//  !!!  экранирования строк - без них данные по работникам не вставлялись !!!
+string escapeString(PGconn* conn, const string& str) {
+	if (!conn) return str;
+
+	char* escaped = new char[str.length() * 2 + 1];
+	PQescapeStringConn(conn, escaped, str.c_str(), str.length(), nullptr);
+	string result(escaped);
+	delete[] escaped;
+	return result;
+}
+
+
+
+
+
+bool TableCounter::addEmployee(const Employee& emp) {
+	if (!conn || !emp.isValid()) return false;
+
+
+	// экранирование всех данных работника для корректной ставки в БД   - без них данные по работникам не вставлялись !!!
+	string escaped_firstName = escapeString(conn, emp.getFirstName());
+	string escaped_lastName = escapeString(conn, emp.getLastName());
+	string escaped_patronymic = escapeString(conn, emp.getPatronymic());
+	string escaped_dateOfBirth = escapeString(conn, emp.getDateOfBirth());
+
+
+	string query = "CALL add_worker('" + escaped_firstName +
+		"','" + escaped_lastName +
+		"','" + escaped_patronymic +
+		"','" + escaped_dateOfBirth + "');";
+
+	PGresult* res = PQexec(conn, query.c_str());
+	if (!res) return false;
+
+	bool success = PQresultStatus(res) == PGRES_COMMAND_OK;
+	if (!success) {
+		std::cout << "\nОшибка при добавлении работника: " << PQerrorMessage(conn) << endl;
+	}
+	PQclear(res);
+	return success; // в bool записывается результат прозвона хранимки, если сработало - то статус отправки = УСПЕШЕН (т.е. TRUE)
+}
+
+
+
+bool TableCounter::updateEmployee(const Employee& emp) {
+	if (!conn || !emp.isValid()) return false;
+
+
+	// экранирование всех данных работника для корректной ставки в БД   - без них данные по работникам невозможно было обновить !!!
+	string escaped_firstName = escapeString(conn, emp.getFirstName());
+	string escaped_lastName = escapeString(conn, emp.getLastName());
+	string escaped_patronymic = escapeString(conn, emp.getPatronymic());
+	string escaped_dateOfBirth = escapeString(conn, emp.getDateOfBirth());
+
+
+	string query = "CALL update_worker_by_id(" + to_string(emp.getID()) +
+		",'" + escaped_firstName +
+		"','" + escaped_lastName +
+		"','" + escaped_patronymic +
+		"','" + escaped_dateOfBirth + "');";
+
+	PGresult* res = PQexec(conn, query.c_str());
+	if (!res) return false;
+
+	bool success = PQresultStatus(res) == PGRES_COMMAND_OK;
+	if (!success) {
+		std::cerr << "\nОшибка при обновлении работника: " << PQerrorMessage(conn) << endl;
+	}
+
+	PQclear(res);
+	return success;
+}
+
+
+
+
+
+bool TableCounter::deleteEmployee(int emp_id) {
+	if (!conn || emp_id <= 0) return false;
+
+
+	string query = "CALL delete_worker_by_id(" + to_string(emp_id) + ");";
+	std::cout << endl << query << endl;
+
+	PGresult* res = PQexec(conn, query.c_str());
+	if (!res) return false;
+
+	bool success = PQresultStatus(res) == PGRES_COMMAND_OK;
+	if (!success) {
+		std::cerr << "Ошибка при удалении работника: " << PQerrorMessage(conn) << std::endl;
+	}
+
+	PQclear(res);
+	return success;
+}
+
+
+
+
+vector<Employee> TableCounter::getAllEmployers() {
+	vector<Employee> workers;
+
+	if (!conn) return workers;
+
+	PGresult* res = PQexec(conn, "SELECT * FROM get_all_workers() ORDER BY work_id;");
+
+	if (!res || PQresultStatus(res) != PGRES_TUPLES_OK) {
+		std::cout << "\nОшибка при получения списка всех работников!"/* << PQerrorMessage(conn) << "\n"*/;
+
+		if (res) PQclear(res);
+		return workers;
+	}
+
+	int rows = PQntuples(res);
+	for (int i = 0; i < rows; i++) {
+
+		int id = stoi(PQgetvalue(res, i, 0));
+		string fn = PQgetvalue(res, i, 1);
+		string ln = PQgetvalue(res, i, 2);
+		string pt = PQgetvalue(res, i, 3);
+		string dob = PQgetvalue(res, i, 4);
+
+		workers.emplace_back(id, fn, ln, pt, dob);
+	}
+
+	PQclear(res);
+	return workers;
+}

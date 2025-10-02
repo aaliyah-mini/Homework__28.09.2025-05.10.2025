@@ -1,0 +1,64 @@
+//Задания на Инкапсуляцию :
+//
+//1.2) Создать класс Термометр, с полем температуры.
+//С полями Цельсия и Фарренгейты, методы сет, гет и перевод
+//Из C в F
+
+
+
+#include <iostream>
+#include "Thermometer.h"
+
+using namespace std;
+
+int main()
+{
+    setlocale(0, "");
+    system("chcp 1251");
+
+    Thermometer temp1;
+    std::cout << "\nThermometer temp1 (по умолчанию): ";
+    temp1.displayTemprature();
+
+    Thermometer temp2(32.6);
+    std::cout << "\nThermometer temp2(32.6): ";
+    temp2.displayTemprature();
+
+    std::cout << endl << endl;
+
+    std::cout << "\n--------------------------" << endl;
+
+    std::cout << "\nДо temp1: ";
+    temp1.displayTemprature();
+    temp1.setCelsius(75.0);
+    std::cout << "\nПосле temp1: ";
+    temp1.displayTemprature();
+
+    std::cout << "\nДо temp2: ";
+    temp2.displayTemprature();
+    temp2.setFahrenheit(79.0);
+    std::cout << "\nПосле temp2: ";
+    temp2.displayTemprature();
+
+    std::cout << endl << endl;
+
+    std::cout << "\n--------------------------" << endl;
+
+    std::cout << "\ntemp1.getCelsius() = " << temp1.getCelsius() << "°C";
+    std::cout << "\ntemp1.getFahrenheit() = " << temp1.getFahrenheit() << "°F";
+    std::cout << "\ntemp2.getCelsius() = " << temp2.getCelsius() << "°C";
+    std::cout << "\ntemp2.getFahrenheit() = " << temp2.getFahrenheit() << "°F";
+
+    std::cout << endl << endl;
+
+    std::cout << "\n--------------------------" << endl;
+
+    std::cout << "\ntemp1 2°C = " << temp1.CelsiusToFahrenheit(2) << "°F";
+    std::cout << "\ntemp1 -30°C = " << temp1.CelsiusToFahrenheit(-30) << "°F";
+
+    std::cout << "\ntemp1 32°F = " << temp1.FahrenheitToCelsius(32) << "°C";
+    std::cout << "\ntemp1 -34°F = " << temp1.FahrenheitToCelsius(-34) << "°C";
+
+
+    return 0;
+}

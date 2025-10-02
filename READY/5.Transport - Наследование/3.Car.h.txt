@@ -1,0 +1,25 @@
+// 3 file Car.h
+
+
+#pragma once
+#include "Transport.h"
+
+using namespace std;
+
+class Car : public Transport {
+private:
+    string fuelType;
+
+public:
+    Car(const string& carColor = "Зеленый", double carSpeed = 0,
+        const string& carFuelType = "Бензин");
+
+    void drive() override;
+    void sound();
+
+    void info() const override;
+
+    void setFuelType(const string& newFuelType);
+
+    string getFuelType() const;
+};

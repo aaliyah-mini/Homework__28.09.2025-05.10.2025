@@ -1,0 +1,40 @@
+// 6 file - Employee.cpp
+
+
+#include "Employee.h"
+
+using namespace std;
+
+
+Employee::Employee(int id, const string& fn, const string& ln, const string& pt, const string& dob) : emp_id(id), first_name(fn), last_name(ln), patronymic(pt), date_of_birth(dob) {}
+
+// сеттеры
+void Employee::setID(int id) { emp_id = id; }
+
+void Employee::setFirstName(const string& fn) { first_name = fn; }
+
+void Employee::setLastName(const string& ln) { last_name = ln; }
+
+void Employee::setPatronymic(const string& pt) { patronymic = pt; }
+
+void Employee::setDateOfBirth(const string& dob) { date_of_birth = dob; }
+
+
+// геттеры
+int Employee::getID() const { return emp_id; }
+
+string Employee::getFirstName() const { return first_name; }
+
+string Employee::getLastName() const { return last_name; }
+
+string Employee::getPatronymic() const { return patronymic; }
+
+string Employee::getDateOfBirth() const { return date_of_birth; }
+
+
+
+// ++
+
+bool Employee::isValid() const {
+    return emp_id > 0 && !first_name.empty() && !last_name.empty();
+}

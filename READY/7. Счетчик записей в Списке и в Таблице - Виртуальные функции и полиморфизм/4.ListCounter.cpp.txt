@@ -1,0 +1,70 @@
+// 4 file - ListCounter.cpp
+
+#include "ListCounter.h"
+#include <iostream>
+
+using namespace std;
+
+
+ListCounter::ListCounter(const string& name, int id, list<int> newlist) : Counter(name, id), myList(newlist) {}
+
+int ListCounter::numberCount() const { 
+	int size = myList.size(); // размер списка
+	return size;
+}
+
+
+void ListCounter::info() const {
+    std::cout << "\nСписок с целыми значениями (INT)";
+    Counter::info();
+
+    if (myList.empty()) {
+        std::cout << "\nДанный список пустой!" << endl;
+    } 
+    else {
+        std::cout << "\nДанные лист не пустой" << endl;
+
+        std::cout << "\n --- Список значений данной списка ---" << endl;
+        for (int n : myList) {
+            std::cout << n << " ";
+        }   
+        std::cout << endl;
+    }
+        
+}
+
+
+// вставка нового значения в конец списка
+void ListCounter::addValue(int newValue) {
+    myList.push_back(newValue);
+}
+
+
+// удаления значения из списка
+bool ListCounter::deleteValue(int position) {
+    if (position >= myList.size()) {  // если позиция вне диапазона
+        return false;
+    }
+
+    auto it = myList.begin(); // первый элемент списка, т.е. 0 элемент
+    advance(it,position);     // то же самое что it += position; // сдвиг на нужную позицию
+
+    myList.erase(it);  // если просто указать позицию в erase ( т.е. myList.erase(position) ) элемент не удаляется, поэтому применила advance
+    return true;
+}
+
+
+
+
+// обновления элемента из списка на новое значение
+bool ListCounter::updateValue(int newValue, int position) {
+    if (position >= myList.size()) {  // если позиция вне диапазона
+        return false;
+    }
+
+    auto it = myList.begin(); // первый элемент списка, т.е. 0 элемент
+    advance(it, position);    // то же самое что it += position; // сдвиг на нужную позицию
+    *it = newValue;           // через разыменование итератора присваиваем новое значение элементу
+
+    return true;
+}

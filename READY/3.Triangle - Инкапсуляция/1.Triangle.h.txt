@@ -1,0 +1,31 @@
+// 1 file - Triangle.h
+
+#pragma once
+
+using namespace std;
+
+class Triangle {
+private:
+    double side1;
+    double side2;
+    double side3;
+
+public:
+    Triangle();
+    Triangle(double s1, double s2, double s3);
+
+    void set1(double s1);
+    void set2(double s2);
+    void set3(double s3);
+    void set_3_sides(double s1, double s2, double s3);
+
+    double get1() const;
+    double get2() const;
+    double get3() const;
+
+    double perimeter() const;
+    double area() const;
+    bool isValid() const;  // проверка явлиется ли фигура треугольником
+
+    void info() const;
+};

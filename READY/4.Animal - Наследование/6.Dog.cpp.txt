@@ -1,0 +1,15 @@
+// 6 file - Dog.cpp
+
+#include "Dog.h"
+#include <iostream>
+
+Dog::Dog(const string& dogName) : Animal(dogName) {}
+
+void Dog::speak() {
+    std::cout << "\nЖивотное " << name << " говорит: ";
+    whoow();
+}
+
+void Dog::whoow() {
+    std::cout << "Гав!" << std::endl;
+}

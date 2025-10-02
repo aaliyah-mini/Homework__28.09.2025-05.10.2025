@@ -1,0 +1,21 @@
+// 2 file - Counter.cpp
+
+#include "Counter.h"
+#include <iostream>
+
+using namespace std;
+
+Counter::Counter(const string& counterName, int counterId) : name(counterName), id(counterId) {}
+
+void Counter::info() const {
+    std::cout << "\nID счетчика: " << id << ";";
+    std::cout << "\nНазвание счетчика записей: " << name << ".";
+}
+
+string Counter::getName() const {
+    return name;
+}
+
+int Counter::getId() const {
+    return id;
+}

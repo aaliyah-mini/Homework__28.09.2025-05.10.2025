@@ -1,0 +1,28 @@
+// 6 file Bike.cpp
+
+#include "Bike.h"
+#include <iostream>
+
+Bike::Bike(const string& bikeColor, double bikeSpeed, const string& type) : Transport(bikeColor, bikeSpeed), bikeType(type) {}
+
+void Bike::drive() {
+    std::cout << "\nМотоцикл, у которого цвет " << color << ", едет со скоростью " << speed << " км. в ч.";
+}
+
+void Bike::ringBell() {
+    std::cout << "\nМотоцикл издает звук: Ррр-ррр!";
+}
+
+void Bike::info() const {
+    std::cout << "\nУ мотоцикла цвет " << color << ", скорость " << speed << " км. в ч., "
+        << " его тип: " << bikeType;
+}
+
+void Bike::setBikeType(const string& newType) {
+    bikeType = newType;
+}
+
+
+string Bike::getBikeType() const {
+    return bikeType;
+}

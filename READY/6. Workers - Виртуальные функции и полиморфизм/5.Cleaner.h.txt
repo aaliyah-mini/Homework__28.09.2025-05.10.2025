@@ -1,0 +1,22 @@
+// 5 file - Cleaner.h
+
+#pragma once
+#include "Worker.h"
+
+using namespace std;
+
+class Cleaner : public Worker {
+private:
+    double hourlyRate;
+    int weekdaysHours;
+    int weekendHours;
+
+public:
+    Cleaner(const string& name, int id, double rate, int weekdays, int weekends);
+
+    double salary() const override;
+    void info() const override;
+
+    void setHours(int weekdays, int weekends); // количество отработанных дней в будни и в выходные
+    void setHourlyRate(double rate); // почасовая ставка
+};

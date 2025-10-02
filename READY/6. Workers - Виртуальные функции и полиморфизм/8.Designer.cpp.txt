@@ -1,0 +1,34 @@
+// 8 file - Designer.cpp
+
+#include "Designer.h"
+#include <iostream>
+
+using namespace std;
+
+Designer::Designer(const string& name, int id, double rate, int projects, double completionPercent)
+    : Worker(name, id), projectRate(rate), completedProjects(projects),
+    planCompletionPercent(completionPercent) {
+}
+
+double Designer::salary() const {
+    double base = completedProjects * projectRate;
+    double bonus = base * (planCompletionPercent / 100.0);
+    return base + bonus;
+}
+
+void Designer::info() const {
+    std::cout << "\nДизайнер:";
+    Worker::info();
+    std::cout << "\nСтавка за проект: " << projectRate << " руб.; Количество завершенных проектов: " << completedProjects
+        << " ед.; Процент выполнения плана: " << planCompletionPercent << "%.";
+    std::cout << "\nИтого ЗП дизайнера = " << salary() << " руб." << endl;
+}
+
+// фиксированная ставка за проект
+void Designer::setProjectRate(double rate) { projectRate = rate; }
+
+// количество завершенных проектов
+void Designer::setCompletedProjects(int projects) { completedProjects = projects; }
+
+// процент за выполнение плана
+void Designer::setPlanCompletionPercent(double percent) { planCompletionPercent = percent; }

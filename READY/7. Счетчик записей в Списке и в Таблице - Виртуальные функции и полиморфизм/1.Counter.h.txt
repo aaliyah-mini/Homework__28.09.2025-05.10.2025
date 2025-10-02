@@ -1,0 +1,22 @@
+// 1 file - Counter.h
+
+#pragma once
+#include <string>
+
+using namespace std;
+
+class Counter {
+protected:
+    string name; // название счетчика (Счетчик списка/Счетчик таблицы)
+    int id;      //  id счетчика (порядковый номер)
+
+public:
+    Counter(const string& counterName, int counterId);
+    virtual ~Counter() = default;
+
+    virtual int numberCount() const = 0; // Чисто виртуальная функция
+    virtual void info() const;
+
+    string getName() const;
+    int getId() const;
+};

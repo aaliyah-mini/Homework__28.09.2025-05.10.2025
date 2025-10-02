@@ -1,0 +1,22 @@
+// 10 file - HR.cpp
+
+#include "HR.h"
+#include <iostream>
+
+using namespace std;
+
+HR::HR(const string& name, int id, double salary) : Worker(name, id), fixedSalary(salary) {}
+
+double HR::salary() const {
+    return fixedSalary;
+}
+
+void HR::info() const {
+    std::cout << "\nСотрудник отдела кадров (HR):";
+    Worker::info();
+    std::cout << "\nФиксированный оклад: " << fixedSalary << " руб.";
+    std::cout << "\nИтого ЗП у сотрудника HR = " << salary() << " руб." << endl;
+}
+
+// фиксированный оклад
+void HR::setFixedSalary(double salary) { fixedSalary = salary; }

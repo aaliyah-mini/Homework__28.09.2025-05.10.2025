@@ -1,0 +1,27 @@
+// 1 file - Thermometer.h
+
+#pragma once
+
+using namespace std;
+
+
+class Thermometer {
+private:
+	double celsius;
+    double fahrenheit;
+
+public:
+    Thermometer();
+    Thermometer(double cels);
+
+    void setCelsius(double cels);
+    void setFahrenheit(double fahr);
+
+    double getCelsius() const;
+    double getFahrenheit() const;
+
+    double CelsiusToFahrenheit(double cels);
+    double FahrenheitToCelsius(double fahr);
+
+    void displayTemprature() const;
+};

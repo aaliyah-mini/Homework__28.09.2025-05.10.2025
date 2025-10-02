@@ -1,0 +1,27 @@
+// 4 file Car.cpp
+
+#include "Car.h"
+#include <iostream>
+
+Car::Car(const string& carColor, double carSpeed, const string& carFuelType) : Transport(carColor, carSpeed), fuelType(carFuelType) {}
+
+void Car::drive() {
+    std::cout << "\nМашина, у которой цвет " << color << ", едет со скоростью " << speed << " км. в ч.";
+}
+
+void Car::sound() {
+    std::cout << "\nМашина издает звук: Бип-бип!";
+}
+
+void Car::info() const {
+    std::cout << "\nУ машины цвет " << color << ", скорость " << speed << " км. в ч., "
+       << " вид топлива: " << fuelType;
+}
+
+void Car::setFuelType(const string& newFuelType) {
+    fuelType = newFuelType;
+}
+
+string Car::getFuelType() const {
+    return fuelType;
+}

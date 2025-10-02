@@ -1,0 +1,71 @@
+// 2 file - BankAccount.cpp
+
+
+#include "BankAccount.h"
+
+#include <string>
+
+using namespace std;
+
+
+BankAccount::BankAccount() : account(""), balance(0.0) {}
+
+BankAccount::BankAccount(const string& acc, double initialBalance) : account(acc), balance(initialBalance) {
+    if (initialBalance < 0) {
+        std::cout << "\nВы ввели отрицательный баланс! Ошибка! Баланс был установлен как 0 руб.";
+        balance = 0.0;
+    }
+}
+
+void BankAccount::setAccount(const string& acc) { account = acc; }
+
+void BankAccount::setBalance(double initialBalance) { 
+    if (initialBalance < 0) {
+        std::cout << "\nВы ввели отрицательный баланс! Ошибка!";
+        return;
+    }
+    balance = initialBalance; 
+}
+
+string BankAccount::getAccount() const { return account; }
+double BankAccount::getBalance() const { return balance; }
+
+// пополнения счета
+bool BankAccount::plusBalance(double amount) {
+    if (amount > 0) {
+        balance += amount;
+        std::cout << "\nСчет пополнен на: " << amount << " руб.";
+        return true;
+    }
+    else {
+        std::cout << "\nСумма пополнения не может быть отрицательной!";
+        return false;
+    }
+}
+
+
+// снятие со счета
+bool BankAccount::minusBalance(double amount) {
+    if (amount <= 0) {
+        std::cout << "\nСумма снятия не может быть отрицательной!" << std::endl;
+        return false;
+    }
+
+    if (amount > balance) {
+        std::cout << "\nНа счете недостаточно средств для снятия данной суммы!";
+        std::cout << "\nНа счете доступно: " << balance << " руб. для снятия";
+        return false;
+    }
+
+    balance -= amount;
+    std::cout << "\nСо счета успешно снято: " << amount << " руб.";
+    return true;
+}
+
+
+
+// просмотр баланса
+void BankAccount::displayBalance() const {
+    std::cout << "\nНомер счета: " << account;
+    std::cout << "\nТекущий баланс счета: " << balance << " руб.";
+}
